@@ -1,0 +1,40 @@
+flowchart TD
+    classDef client fill:#0f2937,stroke:#22d3ee,stroke-width:1.5px,color:#e2e8f0
+    classDef api fill:#172554,stroke:#60a5fa,stroke-width:1.5px,color:#e2e8f0
+    classDef svc fill:#1e1b4b,stroke:#a78bfa,stroke-width:1.5px,color:#e2e8f0
+    classDef db fill:#064e3b,stroke:#34d399,stroke-width:1.5px,color:#e2e8f0
+
+    subgraph Client["Client & UI Layer"]
+        HTML["index.html"]
+        APP_JSX["src/App.jsx"]
+        APP_CSS["src/App.css"]
+        INDEX_CSS["src/index.css"]
+        PRODUCT_DETAILS["src/ProductDetails.jsx"]
+        MAIN_JSX["src/main.jsx"]
+    end
+
+    subgraph Configuration["Project Configuration"]
+        ESLINT["eslint.config.js"]
+        PACKAGE_JSON["package.json"]
+        README["README.md"]
+    end
+
+    %% Dependencies and Flow
+    HTML --> MAIN_JSX
+    MAIN_JSX --> APP_JSX
+    MAIN_JSX --> INDEX_CSS
+    APP_JSX --> APP_CSS
+    APP_JSX --> PRODUCT_DETAILS
+    PRODUCT_DETAILS --> APP_JSX
+
+    %% Styling and Setup
+    INDEX_CSS -.-> APP_CSS
+    APP_JSX -.-> MOCK_TIMELINE["MOCK_TIMELINE Data"]
+
+    %% Configuration Links
+    PACKAGE_JSON --> ESLINT
+    README --> PACKAGE_JSON
+
+    %% Class Assignments
+    class HTML,APP_JSX,APP_CSS,INDEX_CSS,PRODUCT_DETAILS,MAIN_JSX client
+    class ESLINT,PACKAGE_JSON,README configuration
